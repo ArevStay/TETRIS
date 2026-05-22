@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game</title>
+    <link href="https://fonts.cdnfonts.com/css/press-start-2p" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="root">
+        <h1>
+            <span style="color: #3786a8;">T</span>
+            <span style="color: rgb(117, 120, 205);">E</span>
+            <span style="color: rgb(136, 140, 255);">T</span>
+            <span style="color: rgb(141, 152, 255);">R</span>
+            <span style="color: rgb(176, 185, 252);">I</span>
+            <span style="color: rgb(179, 167, 255);">S</span>
+        </h1>
+        
+        <div class="game-info">
+            <p>Очки: <span id="score">0</span></p>
+            <p>Линии: <span id="lines">0</span></p>
+            <p>Уровень: <span id="level">1</span></p>
+        </div>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>Игра окончена!</h2>
+            <p>Финальный счет: <span id="finalScore">0</span></p>
+            <button id="restartBtn">Начать заново</button>
+        </div>
+    </div>
+
+
+    <div class="tumo">  
+    <h3> сделано с любовью студенткой Тумо</h3>
+    <h4>Спасибо преподавателю за доступное объяснение материала.</h4>
+
+
+    </div>
+    <script src="src/game.js"></script>
+    <script src="src/view.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
