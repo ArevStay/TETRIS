@@ -1,47 +1,85 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Убирает синюю рамку-вспышку при нажатии кнопок на Android/iOS */
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #000000; 
+    background: -webkit-linear-gradient(to right, #257052, #203A43, #0F2027);
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027); 
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    min-height: 100vh;
+    overflow-x: hidden; /* Защита от горизонтального скролла */
+}
+
 #root {
-    padding: 3rem;
+    padding: 1rem;
     text-align: center;
+    width: 100%;
+    max-width: 400px;
 }
 
 #root h1 {
     font-family: 'Press Start 2P', Consolas, monospace;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
+    font-size: 24px;
 }
 
+/* Сделали canvas адаптивным под высоту мобильного экрана */
 #root canvas {
     display: block;
-    margin: 2rem auto;
+    margin: 1rem auto;
     border: 4px solid rgb(0, 0, 0);
+    max-width: 100%;
+    max-height: 45vh; /* Ограничиваем высоту, чтобы на экране осталось место для кнопок */
+    height: auto;
+    aspect-ratio: 1 / 2;
+    touch-action: none; /* Запрещает браузеру скроллить экран, когда палец двигается по игровому полю */
 }
 
 .game-info {
     font-family: 'Press Start 2P', Consolas, monospace;
-    font-size: 12px;
-    margin-bottom: 1rem;
+    font-size: 11px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-around;
 }
 
 .game-info p {
-    margin: 0.5rem 0;
+    margin: 0.2rem 0;
 }
 
 .game-over {
     font-family: 'Press Start 2P', Consolas, monospace;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 2rem;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 1.5rem;
     border: 2px solid rgb(255, 255, 255);
     border-radius: 10px;
-    margin: 2rem auto;
-    max-width: 300px;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    z-index: 10;
+    width: 280px;
 }
 
 .game-over h2 {
     color: #ff0000;
     margin-bottom: 1rem;
+    font-size: 16px;
 }
 
 button {
     padding: 10px 20px;
-    font-size: 12px;
+    font-size: 10px;
     font-family: 'Press Start 2P', Consolas, monospace;
     background: #4ecdc4;
     color: rgb(0, 0, 0);
@@ -55,62 +93,58 @@ button:hover {
     background: #45b7aa;
 }
 
-body {
-    background: #000000;
-    background: #000000; 
-    background: -webkit-linear-gradient(to right, #257052, #203A43, #0F2027);
-    background: linear-gradient(to right, #2C5364, #203A43, #0F2027); 
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 30px;
-    min-height: 100vh;
-}
-
 .controls-info {
     font-family: 'Press Start 2P', Consolas, monospace;
-    font-size: 10px;
+    font-size: 9px;
     margin-top: 1rem;
     opacity: 0.7;
+    line-height: 1.4;
 }
 
 h3, h4 {
     font-family: 'Press Start 2P', Consolas, monospace;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     text-align: center;
-    background: linear-gradient(to right, rgb(77, 122, 112),rgb(105, 168, 154),rgb(154, 225, 209));
+    background: linear-gradient(to right, rgb(77, 122, 112), rgb(105, 168, 154), rgb(154, 225, 209));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     color: transparent;
 }
 
+h3 { font-size: 10px; }
+h4 { font-size: 8px; }
 
-/* По умолчанию скрываем мобильное управление на ПК */
+.tumo {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ---- МОБИЛЬНЫЕ КНОПКИ ---- */
 #mobile-controls {
     display: none;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-top: 20px;
-    user-select: none; /* Чтобы текст/иконки не выделялись при нажатии */
+    gap: 8px;
+    margin-top: 15px;
+    width: 100%;
+    user-select: none;
     -webkit-user-select: none;
+    touch-action: none; /* Полная блокировка системных жестов на кнопках */
 }
 
 .control-row {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 12px;
     width: 100%;
 }
 
 .control-btn {
-    width: 65px;
-    height: 65px;
-    font-size: 24px;
-    background-color: #333;
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+    background-color: rgba(51, 51, 51, 0.8);
     color: white;
     border: 2px solid #555;
     border-radius: 50%;
@@ -118,28 +152,34 @@ h3, h4 {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Убираем задержку клика на мобилках */
     touch-action: manipulation; 
 }
 
-/* Эффект при нажатии */
 .control-btn:active {
     background-color: #555;
-    transform: scale(0.95);
+    transform: scale(0.92);
 }
 
-/* Кнопка Hard Drop (длинная снизу) */
 .control-btn.hard-drop {
-    width: 225px;
-    border-radius: 10px;
-    font-size: 16px;
+    width: 204px;
+    border-radius: 20px;
+    font-size: 14px;
     font-weight: bold;
-    height: 50px;
+    height: 44px;
+    background: #e74c3c;
+    border-color: #c0392b;
 }
 
-/* Медиа-запрос: показываем кнопки только на экранах меньше 768px (смартфоны/планшеты) */
+.control-btn.hard-drop:active {
+    background: #c0392b;
+}
+
+/* Показываем пульт только на экранах смартфонов */
 @media (max-width: 768px) {
     #mobile-controls {
         display: flex;
+    }
+    .controls-info {
+        display: none; /* Скрываем текстовую инструкцию ПК-клавиш на мобилках */
     }
 }

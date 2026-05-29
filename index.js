@@ -13,7 +13,6 @@ let gameRunning = true
 let lastTime = 0
 let dropTime = 0
 
-
 function gameLoop(time = 0) {
     const deltaTime = time - lastTime
     lastTime = time
@@ -58,7 +57,7 @@ function restartGame() {
     updateUI()
 }
 
-// Keyboard controls
+// Keyboard controls (ПК)
 document.addEventListener("keydown", event => {
     if (!gameRunning) return
     
@@ -83,10 +82,39 @@ document.addEventListener("keydown", event => {
     }
 })
 
+// --- МОБИЛЬНОЕ СЕНСОРНОЕ УПРАВЛЕНИЕ ---
+function addTouchControl(buttonId, action) {
+    const btn = document.getElementById(buttonId);
+    if (!btn) return;
+
+    btn.addEventListener("touchstart", event => {
+        event.preventDefault(); // Останавливает скролл страницы и зум
+        if (!gameRunning) return;
+        
+        action();
+        updateUI();
+        view.render(game.getState()); // Мгновенно обновляем экран после нажатия
+    }, { passive: false });
+}
+
+// Привязываем методы Тетриса к экранным кнопкам
+addTouchControl("btn-left", () => game.movePieceLeft());
+addTouchControl("btn-right", () => game.movePieceRight());
+addTouchControl("btn-rotate", () => game.rotatePiece());
+addTouchControl("btn-down", () => {
+    game.movePieceDown();
+    dropTime = 0;
+});
+addTouchControl("btn-drop", () => {
+    game.hardDrop();
+    dropTime = 0;
+});
+
+
 // Restart button
 restartBtn.addEventListener("click", restartGame)
 
-
+// Добавление текстовой справки для ПК версии
 const controlsInfo = document.createElement("div")
 controlsInfo.className = "controls-info"
 controlsInfo.innerHTML = `
@@ -99,4 +127,4 @@ root.appendChild(controlsInfo)
 updateUI()
 gameLoop()
 
-console.log("Игра Тетрис запущена! Используйте стрелки для управления.")
+console.log("Игра Тетрис запущена! Мобильное и клавиатурное управление готово.");
