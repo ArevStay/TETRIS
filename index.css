@@ -86,3 +86,60 @@ h3, h4 {
     background-clip: text;
     color: transparent;
 }
+
+
+/* По умолчанию скрываем мобильное управление на ПК */
+#mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    user-select: none; /* Чтобы текст/иконки не выделялись при нажатии */
+    -webkit-user-select: none;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.control-btn {
+    width: 65px;
+    height: 65px;
+    font-size: 24px;
+    background-color: #333;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Убираем задержку клика на мобилках */
+    touch-action: manipulation; 
+}
+
+/* Эффект при нажатии */
+.control-btn:active {
+    background-color: #555;
+    transform: scale(0.95);
+}
+
+/* Кнопка Hard Drop (длинная снизу) */
+.control-btn.hard-drop {
+    width: 225px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    height: 50px;
+}
+
+/* Медиа-запрос: показываем кнопки только на экранах меньше 768px (смартфоны/планшеты) */
+@media (max-width: 768px) {
+    #mobile-controls {
+        display: flex;
+    }
+}
