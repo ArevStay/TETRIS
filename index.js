@@ -57,59 +57,51 @@ function restartGame() {
     updateUI()
 }
 
-// Keyboard controls (ПК)
+// Управление с клавиатуры (ПК)
 document.addEventListener("keydown", event => {
     if (!gameRunning) return
     
     switch (event.keyCode) {
-        case 37: // Left arrow
-            game.movePieceLeft()
-            break
-        case 39: // Right arrow
-            game.movePieceRight()
-            break
-        case 38: // Up arrow
-            game.rotatePiece()
-            break
-        case 40: // Down arrow
-            game.movePieceDown()
-            dropTime = 0
-            break
-        case 32: // Space - hard drop
-            game.hardDrop()
-            dropTime = 0
-            break
+        case 37: game.movePieceLeft(); break;
+        case 39: game.movePieceRight(); break;
+        case 38: game.rotatePiece(); break;
+        case 40: game.movePieceDown(); dropTime = 0; break;
+        case 32: game.hardDrop(); dropTime = 0; break;
     }
 })
 
-// --- МОБИЛЬНОЕ СЕНСОРНОЕ УПРАВЛЕНИЕ ---
-function addTouchControl(buttonId, action) {
-    const btn = document.getElementById(buttonId);
-    if (!btn) return;
+// --- НАДЕЖНОЕ МОБИЛЬНОЕ УПРАВЛЕНИЕ ---
+function initMobileControls() {
+    const controls = {
+        "btn-left": () => game.movePieceLeft(),
+        "btn-right": () => game.movePieceRight(),
+        "btn-rotate": () => game.rotatePiece(),
+        "btn-down": () => { game.movePieceDown(); dropTime = 0; },
+        "btn-drop": () => { game.hardDrop(); dropTime = 0; }
+    };
 
-    btn.addEventListener("touchstart", event => {
-        event.preventDefault(); // Останавливает скролл страницы и зум
-        if (!gameRunning) return;
-        
-        action();
-        updateUI();
-        view.render(game.getState()); // Мгновенно обновляем экран после нажатия
-    }, { passive: false });
+    Object.keys(controls).forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+            // Используем 'pointerdown' — он работает идеально и на iOS, и на Android, и при клике мышкой
+            btn.addEventListener("pointerdown", event => {
+                event.preventDefault();
+                if (!gameRunning) return;
+                
+                controls[id]();
+                updateUI();
+                view.render(game.getState());
+            }, { passive: false });
+        }
+    });
 }
 
-// Привязываем методы Тетриса к экранным кнопкам
-addTouchControl("btn-left", () => game.movePieceLeft());
-addTouchControl("btn-right", () => game.movePieceRight());
-addTouchControl("btn-rotate", () => game.rotatePiece());
-addTouchControl("btn-down", () => {
-    game.movePieceDown();
-    dropTime = 0;
-});
-addTouchControl("btn-drop", () => {
-    game.hardDrop();
-    dropTime = 0;
-});
-
+// Запускаем привязку кнопок только после полной загрузки HTML
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMobileControls);
+} else {
+    initMobileControls();
+}
 
 // Restart button
 restartBtn.addEventListener("click", restartGame)
@@ -126,5 +118,3 @@ root.appendChild(controlsInfo)
 // Start the game
 updateUI()
 gameLoop()
-
-console.log("Игра Тетрис запущена! Мобильное и клавиатурное управление готово.");
